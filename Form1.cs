@@ -1,11 +1,16 @@
+using System.Text.Json;
+using System.IO;
 namespace NotepadApp
 {
     public partial class Form1 : Form
     {
         private List<Not> notlar = new List<Not>();
+        
+        private readonly string dosyaYolu = Path.Combine(AppContext.BaseDirectory, "notlar.json");
         public Form1()
         {
             InitializeComponent();
+            NotlariYukle();
         }
 
         private void ListeyiYenile()
@@ -14,6 +19,53 @@ namespace NotepadApp
             foreach (Not n in notlar)
             {
                 lstNotlar.Items.Add(n);
+            }
+        }
+        
+        private void NotlariKaydet()
+        {
+            try
+            {
+                var ayar = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(notlar, ayar);
+                File.WriteAllText(dosyaYolu, json);
+            }
+            catch (Exception ex)
+            {
+                lblDurum.Text = "Kaydetme hatası: " + ex.Message;
+            }
+        }
+
+        
+        private void NotlariYukle()
+        {
+            if (!File.Exists(dosyaYolu))
+            {
+                lblDurum.Text = "Kayıtlı not dosyası bulunamadı, yeni dosya oluşturulacak.";
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(dosyaYolu);
+                List<Not>? yuklenen = JsonSerializer.Deserialize<List<Not>>(json);
+
+                if (yuklenen != null)
+                {
+                    notlar = yuklenen;
+                }
+
+                ListeyiYenile();
+                lblDurum.Text = notlar.Count + " not yüklendi.";
+            }
+            catch (JsonException)
+            {
+                lblDurum.Text = "Not dosyası bozuk! Boş listeyle başlanıyor.";
+                notlar = new List<Not>();
+            }
+            catch (Exception ex)
+            {
+                lblDurum.Text = "Yükleme hatası: " + ex.Message;
             }
         }
 
@@ -59,6 +111,7 @@ namespace NotepadApp
 
             txtBaslik.Clear();
             rtbIcerik.Clear();
+            NotlariKaydet();
             lblDurum.Text = "Not eklendi.";
         }
 
@@ -103,6 +156,7 @@ namespace NotepadApp
 
             ListeyiYenile();
             lstNotlar.SelectedIndex = sira;
+            NotlariKaydet();
             lblDurum.Text = "Not güncellendi.";
         }
 
@@ -127,6 +181,7 @@ namespace NotepadApp
                 ListeyiYenile();
                 txtBaslik.Clear();
                 rtbIcerik.Clear();
+                NotlariKaydet();
                 lblDurum.Text = "Not silindi.";
             }
         }
