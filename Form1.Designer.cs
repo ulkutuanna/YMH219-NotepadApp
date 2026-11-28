@@ -103,6 +103,7 @@
             btnGuncelle.TabIndex = 6;
             btnGuncelle.Text = "Güncelle";
             btnGuncelle.UseVisualStyleBackColor = true;
+            btnGuncelle.Click += btnGuncelle_Click;
             // 
             // btnSil
             // 
@@ -112,6 +113,7 @@
             btnSil.TabIndex = 7;
             btnSil.Text = "Sil";
             btnSil.UseVisualStyleBackColor = true;
+            btnSil.Click += btnSil_Click;
             // 
             // btnDisaAktar
             // 

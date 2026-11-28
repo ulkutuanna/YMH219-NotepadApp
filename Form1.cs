@@ -77,5 +77,58 @@ namespace NotepadApp
         {
 
         }
+
+        private void btnGuncelle_Click(object sender, EventArgs e)
+        {
+
+            if (lstNotlar.SelectedItem is not Not secili)
+            {
+                lblDurum.Text = "Önce listeden bir not seçmelisin!";
+                return;
+            }
+
+            string baslik = txtBaslik.Text.Trim();
+
+            if (baslik == "")
+            {
+                lblDurum.Text = "Başlık boş olamaz!";
+                return;
+            }
+
+            int sira = lstNotlar.SelectedIndex;
+
+            secili.Baslik = baslik;
+            secili.Icerik = rtbIcerik.Text;
+            secili.DuzenlemeTarihi = DateTime.Now;
+
+            ListeyiYenile();
+            lstNotlar.SelectedIndex = sira;
+            lblDurum.Text = "Not güncellendi.";
+        }
+
+        private void btnSil_Click(object sender, EventArgs e)
+        {
+            if (lstNotlar.SelectedItem is not Not secili)
+            {
+                lblDurum.Text = "Önce listeden bir not seçmelisin!";
+                return;
+            }
+
+            
+            DialogResult cevap = MessageBox.Show(
+                "\"" + secili.Baslik + "\" notu silinsin mi?",
+                "Silme Onayı",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (cevap == DialogResult.Yes)
+            {
+                notlar.Remove(secili);
+                ListeyiYenile();
+                txtBaslik.Clear();
+                rtbIcerik.Clear();
+                lblDurum.Text = "Not silindi.";
+            }
+        }
     }
 }
