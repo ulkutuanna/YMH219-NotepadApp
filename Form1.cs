@@ -6,5 +6,25 @@ namespace NotepadApp
         {
             InitializeComponent();
         }
+
+        private void rtbIcerik_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void İçerik_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void İçerik_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
