@@ -5,7 +5,7 @@ namespace NotepadApp
     public partial class Form1 : Form
     {
         private List<Not> notlar = new List<Not>();
-        
+
         private readonly string dosyaYolu = Path.Combine(AppContext.BaseDirectory, "notlar.json");
         public Form1()
         {
@@ -21,7 +21,7 @@ namespace NotepadApp
                 lstNotlar.Items.Add(n);
             }
         }
-        
+
         private void NotlariKaydet()
         {
             try
@@ -36,7 +36,7 @@ namespace NotepadApp
             }
         }
 
-        
+
         private void NotlariYukle()
         {
             if (!File.Exists(dosyaYolu))
@@ -168,7 +168,7 @@ namespace NotepadApp
                 return;
             }
 
-            
+
             DialogResult cevap = MessageBox.Show(
                 "\"" + secili.Baslik + "\" notu silinsin mi?",
                 "Silme Onayı",
@@ -183,6 +183,42 @@ namespace NotepadApp
                 rtbIcerik.Clear();
                 NotlariKaydet();
                 lblDurum.Text = "Not silindi.";
+            }
+        }
+
+        private void btnDisaAktar_Click(object sender, EventArgs e)
+        {
+           
+            if (lstNotlar.SelectedItem is not Not secili)
+            {
+                lblDurum.Text = "Önce listeden bir not seçmelisin!";
+                return;
+            }
+
+            SaveFileDialog pencere = new SaveFileDialog();
+            pencere.Filter = "Metin Dosyası (*.txt)|*.txt";
+            pencere.Title = "Notu Dışa Aktar";
+            pencere.FileName = secili.Baslik;
+
+            if (pencere.ShowDialog() != DialogResult.OK)
+            {
+                return;   
+            }
+
+            try
+            {
+                string metin = secili.Baslik + Environment.NewLine
+                             + "Oluşturma: " + secili.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm") + Environment.NewLine
+                             + "Düzenleme: " + secili.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm") + Environment.NewLine
+                             + Environment.NewLine
+                             + secili.Icerik;
+
+                File.WriteAllText(pencere.FileName, metin);
+                lblDurum.Text = "Not dışa aktarıldı: " + pencere.FileName;
+            }
+            catch (Exception ex)
+            {
+                lblDurum.Text = "Dışa aktarma hatası: " + ex.Message;
             }
         }
     }

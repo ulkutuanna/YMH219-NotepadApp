@@ -123,6 +123,7 @@
             btnDisaAktar.TabIndex = 8;
             btnDisaAktar.Text = ".txt Olarak Dışa Aktar";
             btnDisaAktar.UseVisualStyleBackColor = true;
+            btnDisaAktar.Click += btnDisaAktar_Click;
             // 
             // lblDurum
             // 
