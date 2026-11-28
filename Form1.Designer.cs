@@ -32,7 +32,7 @@
             label1 = new Label();
             txtBaslik = new TextBox();
             İçerik = new Label();
-            richTextBox1 = new RichTextBox();
+            rtbIcerik = new RichTextBox();
             btnEkle = new Button();
             btnGuncelle = new Button();
             btnSil = new Button();
@@ -47,6 +47,7 @@
             lstNotlar.Name = "lstNotlar";
             lstNotlar.Size = new Size(470, 484);
             lstNotlar.TabIndex = 0;
+            lstNotlar.SelectedIndexChanged += lstNotlar_SelectedIndexChanged;
             // 
             // label1
             // 
@@ -75,13 +76,14 @@
             İçerik.Text = "İçerik";
             İçerik.Click += İçerik_Click_1;
             // 
-            // richTextBox1
+            // rtbIcerik
             // 
-            richTextBox1.Location = new Point(489, 127);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(515, 120);
-            richTextBox1.TabIndex = 4;
-            richTextBox1.Text = "rtbIcerik";
+            rtbIcerik.Location = new Point(489, 127);
+            rtbIcerik.Name = "rtbIcerik";
+            rtbIcerik.Size = new Size(515, 120);
+            rtbIcerik.TabIndex = 4;
+            rtbIcerik.Text = "rtbIcerik";
+            rtbIcerik.TextChanged += richTextBox1_TextChanged;
             // 
             // btnEkle
             // 
@@ -91,6 +93,7 @@
             btnEkle.TabIndex = 5;
             btnEkle.Text = "Ekle";
             btnEkle.UseVisualStyleBackColor = true;
+            btnEkle.Click += btnEkle_Click;
             // 
             // btnGuncelle
             // 
@@ -138,7 +141,7 @@
             Controls.Add(btnSil);
             Controls.Add(btnGuncelle);
             Controls.Add(btnEkle);
-            Controls.Add(richTextBox1);
+            Controls.Add(rtbIcerik);
             Controls.Add(İçerik);
             Controls.Add(txtBaslik);
             Controls.Add(label1);
@@ -155,7 +158,7 @@
         private Label label1;
         private TextBox txtBaslik;
         private Label İçerik;
-        private RichTextBox richTextBox1;
+        private RichTextBox rtbIcerik;
         private Button btnEkle;
         private Button btnGuncelle;
         private Button btnSil;
